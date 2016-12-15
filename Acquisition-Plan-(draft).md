@@ -25,7 +25,6 @@ pip install -r azure_cli_dependencies.txt
 + No support for components (i.e. what you get at install time is what you have).
 + For each packaged release, there will be an associated git tag.
     - e.g. `release-packaged-0.2.0`
-+ (An MSI will be available later for Windows)
 + All packaged releases for each package manager have the same release cadence and matching version numbers (example illustrated below).
 
 | Package manager | Jan 1 release | Feb 1 release | Mar 1 release |     |
@@ -46,16 +45,21 @@ So running `$az --version` will show the same component versions for each packag
 
 ---
 
-**Other acquisition methods available.**
+# Other acquisition methods
 
-# pip (nightly)
+## Windows MSI
++ An MSI will be available later for Windows.
++ This will be part of the packaged releases.
++ Currently on Windows CMD, use `pip` to install.
+
+## pip (nightly)
 + Nightly versions of components.
 + Component support available so optional nightly components can be installed.
 
-# Docker (automated)
+## Docker (automated)
 + Automatically updated each time there is a commit to master branch.
 + There is no component support as all components in the repo are included in the install.
 
-# Developer set up
+## Developer set up
 + The very latest from the repo.
 + No component support as the CLI is in dev mode.
