@@ -25,6 +25,7 @@ pip install -r azure_cli_dependencies.txt
 + No support for components (i.e. what you get at install time is what you have).
 + For each packaged release, there will be an associated git tag.
     - e.g. `release-packaged-0.2.0`
++ (An MSI will be available later for Windows)
 + All packaged releases for each package manager have the same release cadence and matching version numbers (example illustrated below).
 
 | Package manager | Jan 1 release | Feb 1 release | Mar 1 release |     |
