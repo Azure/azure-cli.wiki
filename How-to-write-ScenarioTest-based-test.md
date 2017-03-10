@@ -7,8 +7,8 @@ The `ScenarioTest` class is introduced in pull request [#2393](https://github.co
 from azure.cli.testsdk import ScenarioTest
 
 class StorageAccountTests(ScenarioTest):
-  def test_list_storage_account(self):
-  self.cmd('az storage account list')
+    def test_list_storage_account(self):
+        self.cmd('az storage account list')
 ```
 Note:
 
@@ -19,9 +19,9 @@ Note:
 ### Sample 2. Validate the return value in JSON
 ``` Python
 class StorageAccountTests(ScenarioTest):
-  def test_list_storage_account(self):
-  accounts_list = self.cmd('az storage account list').get_output_in_json()
-  assert len(accounts_list) > 0
+    def test_list_storage_account(self):
+        accounts_list = self.cmd('az storage account list').get_output_in_json()
+        assert len(accounts_list) > 0
 ```
 Note:
 
@@ -38,9 +38,9 @@ Tip:
 from azure.cli.testsdk import ScenarioTest, JMESPathCheck
 
 class StorageAccountTests(ScenarioTest):
-  def test_list_storage_account(self):
-  self.cmd('az account list-locations',
-  checks=[JMESPathCheck("[?name=='westus'].displayName | [0]", 'West US')])
+    def test_list_storage_account(self):
+        self.cmd('az account list-locations',
+        checks=[JMESPathCheck("[?name=='westus'].displayName | [0]", 'West US')])
 ```
 Note: 
 
@@ -54,12 +54,12 @@ Note:
 from azure.cli.testsdk import ScenarioTest, JMESPathCheck, ResourceGroupPreparer
 
 class StorageAccountTests(ScenarioTest):
-  @ResourceGroupPreparer()
-  def test_create_storage_account(self, resource_group):
-  self.cmd('az group show -n {}'.format(resource_group), checks=[
-  JMESPathCheck('name', resource_group),
-  JMESPathCheck('properties.provisioningState', 'Succeeded')
-  ])
+    @ResourceGroupPreparer()
+    def test_create_storage_account(self, resource_group):
+        self.cmd('az group show -n {}'.format(resource_group), checks=[
+            JMESPathCheck('name', resource_group),
+            JMESPathCheck('properties.provisioningState', 'Succeeded')
+        ])
 ```
 Note:
 
@@ -71,13 +71,13 @@ Note:
 ### Sample 5. Get more from ResourceGroupPreparer
 ``` Python
 class StorageAccountTests(ScenarioTest):
-  @ResourceGroupPreparer(parameter_name='group_name', parameter_name_for_location='group_location')
-  def test_create_storage_account(self, group_name, group_location):
-  self.cmd('az group show -n {}'.format(group_name), checks=[
-  JMESPathCheck('name', group_name),
-  JMESPathCheck('location', group_location),
-  JMESPathCheck('properties.provisioningState', 'Succeeded')
-  ])
+    @ResourceGroupPreparer(parameter_name='group_name', parameter_name_for_location='group_location')
+    def test_create_storage_account(self, group_name, group_location):
+        self.cmd('az group show -n {}'.format(group_name), checks=[
+            JMESPathCheck('name', group_name),
+            JMESPathCheck('location', group_location),
+            JMESPathCheck('properties.provisioningState', 'Succeeded')
+        ])
 ```
 Note:
 
@@ -89,17 +89,17 @@ Note:
 ### Sample 6. Random name and name mapping
 ``` Python
 class StorageAccountTests(ScenarioTest):
-  @ResourceGroupPreparer(parameter_name_for_location='location')
-  def test_create_storage_account(self, resource_group, location):
-  name = self.create_random_name(prefix='cli', length=24)
-  self.cmd('az storage account create -n {} -g {} --sku {} -l {}'.format(
-  name, resource_group, 'Standard_LRS', location))
-  self.cmd('az storage account show -n {} -g {}'.format(name, resource_group), checks=[
-  JMESPathCheck('name', name),
-  JMESPathCheck('location', location),
-  JMESPathCheck('sku.name', 'Standard_LRS'),
-  JMESPathCheck('kind', 'Storage')
-  ])
+    @ResourceGroupPreparer(parameter_name_for_location='location')
+    def test_create_storage_account(self, resource_group, location):
+        name = self.create_random_name(prefix='cli', length=24)
+        self.cmd('az storage account create -n {} -g {} --sku {} -l {}'.format(
+            name, resource_group, 'Standard_LRS', location))
+        self.cmd('az storage account show -n {} -g {}'.format(name, resource_group), checks=[
+            JMESPathCheck('name', name),
+            JMESPathCheck('location', location),
+            JMESPathCheck('sku.name', 'Standard_LRS'),
+            JMESPathCheck('kind', 'Storage')
+        ])
 ```
 Note:
 
@@ -108,32 +108,32 @@ One of the most important features of `ScenarioTest` is names managements. For t
 The method will create a random name during recording, and when it is called during playback, it returns a name (internally it is called moniker) based on the sequence of the name request. The order won't change once the test is written. Peak into the recording file, you find no random name. For example, note the names like 'clitest.rg000001', they aren't the names of the resources which are actually created in Azure. They're placed before the requests are persisted.
 ``` Yaml
 - request:
-  body: '{"location": "westus", "tags": {"use": "az-test"}}'
-  headers:
-  Accept: [application/json]
-  Accept-Encoding: ['gzip, deflate']
-  CommandName: [group create]
-  Connection: [keep-alive]
-  Content-Length: ['50']
-  Content-Type: [application/json; charset=utf-8]
-  User-Agent: [python/3.5.2 (Darwin-16.4.0-x86_64-i386-64bit) requests/2.9.1 msrest/0.4.6
-  msrest_azure/0.4.7 resourcemanagementclient/0.30.2 Azure-SDK-For-Python
-  AZURECLI/2.0.0+dev]
-  accept-language: [en-US]
-  method: PUT
-  uri: https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/clitest.rg000001?api-version=2016-09-01
+    body: '{"location": "westus", "tags": {"use": "az-test"}}'
+    headers:
+      Accept: [application/json]
+      Accept-Encoding: ['gzip, deflate']
+      CommandName: [group create]
+      Connection: [keep-alive]
+      Content-Length: ['50']
+      Content-Type: [application/json; charset=utf-8]
+      User-Agent: [python/3.5.2 (Darwin-16.4.0-x86_64-i386-64bit) requests/2.9.1 msrest/0.4.6
+                   msrest_azure/0.4.7 resourcemanagementclient/0.30.2 Azure-SDK-For-Python
+                   AZURECLI/2.0.0+dev]
+      accept-language: [en-US]
+    method: PUT
+    uri: https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/clitest.rg000001?api-version=2016-09-01
   response:
-  body: {string: '{"id":"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/clitest.rg000001","name":"clitest.rg000001","location":"westus","tags":{"use":"az-test"},"properties":{"provisioningState":"Succeeded"}}'}
-  headers:
-  cache-control: [no-cache]
-  content-length: ['326']
-  content-type: [application/json; charset=utf-8]
-  date: ['Fri, 10 Mar 2017 17:59:58 GMT']
-  expires: ['-1']
-  pragma: [no-cache]
-  strict-transport-security: [max-age=31536000; includeSubDomains]
-  x-ms-ratelimit-remaining-subscription-writes: ['1199']
-  status: {code: 201, message: Created}
+    body: {string: '{"id":"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/clitest.rg000001","name":"clitest.rg000001","location":"westus","tags":{"use":"az-test"},"properties":{"provisioningState":"Succeeded"}}'}
+    headers:
+      cache-control: [no-cache]
+      content-length: ['326']
+      content-type: [application/json; charset=utf-8]
+      date: ['Fri, 10 Mar 2017 17:59:58 GMT']
+      expires: ['-1']
+      pragma: [no-cache]
+      strict-transport-security: [max-age=31536000; includeSubDomains]
+      x-ms-ratelimit-remaining-subscription-writes: ['1199']
+    status: {code: 201, message: Created}
 ```
 
 In short, for the names of any Azure resources used in the tests, always use the `self.create_random_name` to generate its value.
