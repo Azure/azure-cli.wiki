@@ -14,7 +14,7 @@ Note:
 
 1. When the test is run without recording file, the test will be run under live mode. A recording file will be created at `recording/<test_method_name>.yaml`
 2. Wrap the command in `self.cmd` method. It will assert the exit code of the command to be zero.
-3. All the functions and classes your need for writing tests are included in `azure.cli.testsdk` namespace. It is recommanded __not__ to refrenced to the sub-namespace to avoid breaking changes.
+3. All the functions and classes your need for writing tests are included in `azure.cli.testsdk` namespace. It is recommended __not__ to reference to the sub-namespace to avoid breaking changes.
 
 ### Sample 2. Validate the return value in JSON
 ``` Python
@@ -103,7 +103,7 @@ class StorageAccountTests(ScenarioTest):
 ```
 Note:
 
-One of the most important features of `ScenarioTest` is names managements. For the tests to be able to run in a live environment and avoid name collision a strong name randomization is required. On the other hand, for the tests to be recorded and replay, the naming mechanism must be repeatable during playback mode. The `self.create_randome_name` assist the test to achieve the goal.
+One of the most important features of `ScenarioTest` is names managements. For the tests to be able to run in a live environment and avoid name collision a strong name randomization is required. On the other hand, for the tests to be recorded and replay, the naming mechanism must be repeatable during playback mode. The `self.create_randome_name` is designed for this. 
 
 The method will create a random name during recording, and when it is called during playback, it returns a name (internally it is called moniker) based on the sequence of the name request. The order won't change once the test is written. Peak into the recording file, you find no random name. For example, note the names like 'clitest.rg000001', they aren't the names of the resources which are actually created in Azure. They're placed before the requests are persisted.
 ``` Yaml
@@ -136,8 +136,30 @@ The method will create a random name during recording, and when it is called dur
     status: {code: 201, message: Created}
 ```
 
-In short, for the names of any Azure resources used in the tests, always use the `self.create_random_name` to generate its value.
+In short, for the names of any Azure resources used in the tests, always use the `self.create_random_name` to generate its value. Also, make sure the correct length is given to the method because different resource has a different limitation of the name length. The method will always try to create the longest name possible to fully randomize the name. 
 
+
+### Sample 7. Prepare storage account for tests
+``` Python
+from azure.cli.testsdk import ScenarioTest, ResourceGroupPreparer, StorageAccountPreparer
+
+class StorageAccountTests(ScenarioTest):
+    @ResourceGroupPreparer()
+    @StorageAccountPreparer()
+    def test_list_storage_accounts(self, storage_account):
+        accounts = self.cmd('az storage account list').get_output_in_json()
+        search = [account for account in accounts if account['name'] == storage_account]
+        assert len(search) == 1
+```
+Note:
+
+1. Like `ResourceGroupPreparer` you can use `StorageAccountPreparer` to prepare a disposable storage account for the test. The account is deleted along with the resource group.
+2. To create a storage account a resource group is required. Therefore `ResourceGroupPrepare` is needed to place above the `StorageAccountPreparer`. The preparers designed to be executed from top to bottom. (The core implementaiton of preparer is in the[AbstractPreparer](https://github.com/Azure/azure-cli/blob/master/src/azure-cli-testsdk/azure/cli/testsdk/preparers.py#L25))
+3. The preparers communicate among them by adding values to the `kwargs` of the decorated methods. Therefore the `StorageAccountPreparer` uses the resource group created in preceding `ResourceGroupPreparer`.
+4. The `StorageAccountPreparer` can be further customized:
+``` Python
+@StorageAccountPreparer(sku='Standard_LRS', location='southcentralus', parameter_name='storage')
+```
 
 
 _To be continued_
