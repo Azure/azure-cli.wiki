@@ -30,7 +30,7 @@ Note:
 
 Tip:
 
-1. Don't make rigid assertions which make assumption which may not stand in a live test environment.
+1. Don't make any rigid assertions based on any assumptions which may not stand in a live test environment.
 
 
 ### Sample 3. Validate the return JSON value using JMESPath
@@ -64,7 +64,7 @@ class StorageAccountTests(ScenarioTest):
 Note:
 
 1. The preparers are executed in before each test in the test class when `setUp` is executed. The resource will be cleaned up after testing.
-2. The resource group name is injected to the test method as a parameter. By default 'ResourceGroupPreparer' set the value to 'resource_group' parameter. The target parameter can be customzed (see following samples).
+2. The resource group name is injected to the test method as a parameter. By default 'ResourceGroupPreparer' set the value to 'resource_group' parameter. The target parameter can be customized (see following samples).
 3. The resource group will be deleted in async for performance reason.
 
 
@@ -103,7 +103,7 @@ class StorageAccountTests(ScenarioTest):
 ```
 Note:
 
-One of the most important features of `ScenarioTest` is names managements. For the tests to be able to run in live environment and avoid name collusion a strong name randomization is required. On the other hand, for the tests to be recorded and replay, the random names have to be converted to names which generating mechanism is repeatable during playback mode. The `self.create_randome_name` assist the test to achieve the goal.
+One of the most important features of `ScenarioTest` is names managements. For the tests to be able to run in a live environment and avoid name collision a strong name randomization is required. On the other hand, for the tests to be recorded and replay, the naming mechanism must be repeatable during playback mode. The `self.create_randome_name` assist the test to achieve the goal.
 
 The method will create a random name during recording, and when it is called during playback, it returns a name (internally it is called moniker) based on the sequence of the name request. The order won't change once the test is written. Peak into the recording file, you find no random name. For example, note the names like 'clitest.rg000001', they aren't the names of the resources which are actually created in Azure. They're placed before the requests are persisted.
 ``` Yaml
