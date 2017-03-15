@@ -12,9 +12,9 @@ class StorageAccountTests(ScenarioTest):
 ```
 Note:
 
-1. When the test is run without recording file, the test will be run under live mode. A recording file will be created at `recording/<test_method_name>.yaml`
+1. When the test runs without recording file, the test will run under live mode. A recording file will be created at `recording/<test_method_name>.yaml`
 2. Wrap the command in `self.cmd` method. It will assert the exit code of the command to be zero.
-3. All the functions and classes your need for writing tests are included in `azure.cli.testsdk` namespace. It is recommanded __not__ to refrenced to the sub-namespace to avoid breaking changes.
+3. The `azure.cli.testsdk` namespace include all the functions and classes your need for writing tests. It is recommended __not__ reference to the sub-namespace to avoid breaking changes.
 
 ### Sample 2. Validate the return value in JSON
 ``` Python
@@ -81,7 +81,7 @@ class StorageAccountTests(ScenarioTest):
 ```
 Note:
 
-1. In addition to the name, the location of the resource group can be also injected into the test method.
+1. In addition to the name, the location of the resource group can also be injected into the test method.
 2. Both parameters' names can be customized.
 3. The test method parameter accepting the location value is optional. The test harness will inspect the method signature and decide if the value will be added to the keyworded arguments.
 
@@ -103,7 +103,7 @@ class StorageAccountTests(ScenarioTest):
 ```
 Note:
 
-One of the most important features of `ScenarioTest` is names managements. For the tests to be able to run in a live environment and avoid name collision a strong name randomization is required. On the other hand, for the tests to be recorded and replay, the naming mechanism must be repeatable during playback mode. The `self.create_randome_name` assist the test to achieve the goal.
+One of the most important features of `ScenarioTest` is names managements. For the tests to be able to run in a live environment and avoid name collision a strong name randomization is required. On the other hand, for the tests to be recorded and replay, the naming mechanism must be repeatable during playback mode. The `self.create_randome_name` assist the test in achieving the goal.
 
 The method will create a random name during recording, and when it is called during playback, it returns a name (internally it is called moniker) based on the sequence of the name request. The order won't change once the test is written. Peak into the recording file, you find no random name. For example, note the names like 'clitest.rg000001', they aren't the names of the resources which are actually created in Azure. They're placed before the requests are persisted.
 ``` Yaml
@@ -136,7 +136,7 @@ The method will create a random name during recording, and when it is called dur
     status: {code: 201, message: Created}
 ```
 
-In short, for the names of any Azure resources used in the tests, always use the `self.create_random_name` to generate its value. Also make sure the correct length is given to the method because different resource have different limitation of the name length. The method will always try to create the longest name possible to fully randomize the name. 
+In short, for the names of any Azure resources used in the tests, always use the `self.create_random_name` to generate its value. Also, make sure the correct length is given to the method because different resources have different limitations of the name length. The method will always try to create the longest name possible to randomize the name sufficiently. 
 
 
 ### Sample 7. Prepare storage account for tests
