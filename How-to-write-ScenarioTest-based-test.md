@@ -1,4 +1,6 @@
-_The `ScenarioTest` class is introduced in pull request [#2393](https://github.com/Azure/azure-cli/pull/2393). It is the preferred base class for and VCR based test cases from now on. The `ScenarioTest` class is designed to be a better and easier test harness for authoring scenario based VCR test._
+# How to write ScenarioTest based VCR test
+
+The `ScenarioTest` class is introduced in pull request [#2393](https://github.com/Azure/azure-cli/pull/2393). It is the preferred base class for and VCR based test cases from now on. The `ScenarioTest` class is designed to be a better and easier test harness for authoring scenario based VCR test.
 
 ### Sample 1. Basic fixture
 ```Python
@@ -12,7 +14,7 @@ Note:
 
 1. When the test is run without recording file, the test will be run under live mode. A recording file will be created at `recording/<test_method_name>.yaml`
 2. Wrap the command in `self.cmd` method. It will assert the exit code of the command to be zero.
-3. All the functions and classes your need for writing tests are included in `azure.cli.testsdk` namespace. It is recommended __not__ to reference to the sub-namespace to avoid breaking changes.
+3. All the functions and classes your need for writing tests are included in `azure.cli.testsdk` namespace. It is recommanded __not__ to refrenced to the sub-namespace to avoid breaking changes.
 
 ### Sample 2. Validate the return value in JSON
 ``` Python
@@ -101,7 +103,7 @@ class StorageAccountTests(ScenarioTest):
 ```
 Note:
 
-One of the most important features of `ScenarioTest` is names managements. For the tests to be able to run in a live environment and avoid name collision a strong name randomization is required. On the other hand, for the tests to be recorded and replay, the naming mechanism must be repeatable during playback mode. The `self.create_randome_name` is designed for this. 
+One of the most important features of `ScenarioTest` is names managements. For the tests to be able to run in a live environment and avoid name collision a strong name randomization is required. On the other hand, for the tests to be recorded and replay, the naming mechanism must be repeatable during playback mode. The `self.create_randome_name` assist the test to achieve the goal.
 
 The method will create a random name during recording, and when it is called during playback, it returns a name (internally it is called moniker) based on the sequence of the name request. The order won't change once the test is written. Peak into the recording file, you find no random name. For example, note the names like 'clitest.rg000001', they aren't the names of the resources which are actually created in Azure. They're placed before the requests are persisted.
 ``` Yaml
@@ -134,7 +136,7 @@ The method will create a random name during recording, and when it is called dur
     status: {code: 201, message: Created}
 ```
 
-In short, for the names of any Azure resources used in the tests, always use the `self.create_random_name` to generate its value. Also, make sure the correct length is given to the method because different resource has a different limitation of the name length. The method will always try to create the longest name possible to fully randomize the name. 
+In short, for the names of any Azure resources used in the tests, always use the `self.create_random_name` to generate its value. Also make sure the correct length is given to the method because different resource have different limitation of the name length. The method will always try to create the longest name possible to fully randomize the name. 
 
 
 ### Sample 7. Prepare storage account for tests
@@ -159,5 +161,19 @@ Note:
 @StorageAccountPreparer(sku='Standard_LRS', location='southcentralus', parameter_name='storage')
 ```
 
+### Sampel 8. Prepare multiple storage accounts for tests
+``` Python
+class StorageAccountTests(ScenarioTest):
+    @ResourceGroupPreparer()
+    @StorageAccountPreparer(parameter_name='account_1')
+    @StorageAccountPreparer(parameter_name='account_2')
+    def test_list_storage_accounts(self, account_1, account_2):
+        accounts_list = self.cmd('az storage account list').get_output_in_json()
+        assert len(accounts_list) >= 2
+        assert next(acc for acc in accounts_list if acc['name'] == account_1)
+        assert next(acc for acc in accounts_list if acc['name'] == account_2)
+```
+Note:
 
-_To be continued_
+1. Two storage accounts name should be assigned to different function parameters.
+2. The resource group name is not required in test so the function doesn't have to declare a parameter to accept the name. However it doesn't mean that the resource group is not created. Its name is in the keyworded parameter dictionary for all the preparer to consume. It is removed before the test function is actually invoked. 
