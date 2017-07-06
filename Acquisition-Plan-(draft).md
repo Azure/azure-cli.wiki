@@ -20,7 +20,7 @@ pip freeze > azure_cli_dependencies.txt
 pip install -r azure_cli_dependencies.txt
 ```
 
-# Packaged Releases - apt-get/brew/docker
+# Packaged Releases - apt-get/MSI/Docker
 
 + No support for components (i.e. what you get at install time is what you have).
 + For each packaged release, there will be an associated git tag.
