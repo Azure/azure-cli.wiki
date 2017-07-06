@@ -47,11 +47,6 @@ So running `$az --version` will show the same component versions for each packag
 
 # Other acquisition methods
 
-## Windows MSI
-+ An MSI will be available later for Windows.
-+ This will be part of the packaged releases.
-+ Currently on Windows CMD, use `pip` to install.
-
 ## pip (nightly)
 + Nightly versions of components.
 + Component support available so optional nightly components can be installed.
