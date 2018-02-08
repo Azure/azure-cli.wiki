@@ -1,3 +1,5 @@
 Welcome to the azure-cli wiki!
 
-[Authoring Tests](https://github.com/Azure/azure-cli/blob/dev/doc/authoring_tests.md)
+[Authoring Command Modules](https://github.com/Azure/azure-cli/blob/dev/doc/authoring_command_modules/README.md)
+
+[Authoring Commands](https://github.com/Azure/azure-cli/blob/dev/doc/authoring_command_modules/authoring_commands.md)
