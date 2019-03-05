@@ -14,6 +14,7 @@ This wiki is to help the new team member to get the information they may need. F
 ## Install applications
 * [Python](https://www.python.org/downloads/release/python-366/)
 * [Visual Studio](https://visualstudio.microsoft.com/)
+* [Git](https://git-scm.com/download/win)
 
 ## Setup development environment
 [See details](https://github.com/Azure/azure-cli/blob/dev/doc/configuring_your_machine.md)
