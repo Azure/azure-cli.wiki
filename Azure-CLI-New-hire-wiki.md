@@ -17,5 +17,5 @@ This wiki is to help the new team member to get the information they may need. F
 * [Git](https://git-scm.com/download/win)
 
 ## Setup development environment
-[See details](https://github.com/Azure/azure-cli/blob/dev/doc/configuring_your_machine.md)
+[See details](https://github.com/Azure/azure-cli-dev-tools)
 
