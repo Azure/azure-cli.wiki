@@ -27,4 +27,4 @@ References
 
 # How to manage directories, files, and ACLs in Azure Data Lake Storage Gen2 in Azure CLI 
 * How-to tutorial: https://review.docs.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-directory-file-acl-cli?branch=pr-en-us-80697
-* Code Samples for storage preview extension: https://github.com/Azure/azure-cli-pr/wiki/Azure-CLI-storage-preview-extension-2.0.9-readme
+* Code Samples for storage preview extension: https://github.com/Azure/azure-cli/wiki/Azure-CLI-storage-preview-extension-2.0.9-readme
