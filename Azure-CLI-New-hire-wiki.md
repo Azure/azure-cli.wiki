@@ -9,7 +9,7 @@ This wiki is to help the new team member to get the information they may need. F
 4. Ask Yugang to approve your request.
 
 ## Join the mail lists
-* yugangw-directs
+* yonzhandr
 
 ## Install applications
 * [Python](https://www.python.org/downloads/release/python-366/)
