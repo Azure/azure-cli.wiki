@@ -28,10 +28,10 @@ In addition, you can use existing storage blob commands for your ADLS Gen2 accou
 | az dls fs set-expiry                           | NO                                                   |       
 | az dls fs show                                 | az storage blob directory show                       | 
 | az dls fs test                                 | az storage blob directory exists                     | 
-| az dls fs upload                               | az storage blob directory upload, az storage blob directory metadata show, az storage blob directory metadata update                     |                                                 	                    
-	                    
-	                    
-	            
+| az dls fs upload                               | az storage blob directory upload                     |
+| NO                                             | az storage blob directory metadata show              |
+| NO                                             | az storage blob directory metadata update                                
+	                                                   
 # New commands for existing blob command group
 * az storage blob move
 * az storage blob access
@@ -41,13 +41,11 @@ In addition, you can use existing storage blob commands for your ADLS Gen2 accou
 	    
 
 # Install Instructions for storage-preview
-1. Now you can install use the following command:
-    az extension add -s https://azurecliprod.blob.core.windows.net/cli-extensions/storage_preview-0.2.9-py2.py3-none-any.whl
-2. In this way, you can use:
-    az extension add -n storage-preview
-Note:
-    Please use `az extension show -n storage-preview` to make sure your version >= 0.2.9
-
+Install this extension using the below CLI command
+```
+az extension add --name storage-preview
+```
+Note: Please make sure storage-preview version >= 2.0.9 with azure cli >= 2.0.67. If not, please install upgrade azure-cli version and use `az extension update -n storage-preview` to upgrade storage-preview extension. 
 
 # Command Instructions for CLI Sample
 
