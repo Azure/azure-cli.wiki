@@ -24,6 +24,7 @@ References
 * az extension add -n azure-firewall
 * az extension add -n virtual-wan
 * az extension add -n storage-preview
+* az extension add -n ip-group
 
 # How to manage directories, files, and ACLs in Azure Data Lake Storage Gen2 in Azure CLI 
 * How-to tutorial: https://review.docs.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-directory-file-acl-cli?branch=pr-en-us-80697
